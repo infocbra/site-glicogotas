@@ -4,7 +4,7 @@ import './Ecossistema.css';
 import imgApp from "../assets/images/app.png";
 import imgLivreto from "../assets/images/livreto.png";
 import imgJogos from "../assets/images/jogo.png";
-import imgGoods from "../assets/images/glicogoods.jpeg"; 
+import imgGoods from "../assets/images/glicogoods.jpeg";
 
 export default function Ecossistema() {
   const cards = [
@@ -21,7 +21,12 @@ export default function Ecossistema() {
     {
       title: "Jogos da Tabuleiro",
       description: "Reúna a família e os amigos para jogos cooperativos sobre os altos e baixos da glicemia.",
-      image: imgJogos
+      image: imgJogos,
+      links: [
+        { label: "Doce Memória", url: "https://drive.google.com/file/d/1A84LGrs6O-jlwZhiwC19ZVZOz2TKgHLC/view" },
+        { label: "Glico Go! Homeostase", url: "https://drive.google.com/file/d/18RMkNnoSwEdxIVahevSlR9UFBCFaD6B_/view" },
+        { label: "Mellitus - Nutrição", url: "https://drive.google.com/file/d/1ibxp2jPxg-aVFnUlyOUe5r73t1bt5Lc3/view" }
+      ]
     },
     {
       title: "Glico Goods",
@@ -52,7 +57,23 @@ export default function Ecossistema() {
                 <div className="eco-card-body">
                   <h3 className="eco-card-title">{card.title}</h3>
                   <p className="eco-card-text">{card.description}</p>
-                  <a href="#" className="eco-card-link">Ver mais →</a>
+                  {card.links ? (
+                    <div className="eco-card-links-list">
+                      {card.links.map((item, idx) => (
+                        <a
+                          key={idx}
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="eco-card-link"
+                        >
+                          {item.label} →
+                        </a>
+                      ))}
+                    </div>
+                  ) : (
+                    <a href="#" className="eco-card-link">Ver mais →</a>
+                  )}
                 </div>
               </div>
             ))}

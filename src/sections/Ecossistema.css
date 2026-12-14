@@ -122,6 +122,12 @@
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
+.eco-card-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 /* Responsividade */
 @media (max-width: 1024px) {
     .eco-grid { grid-template-columns: repeat(2, 1fr); }
